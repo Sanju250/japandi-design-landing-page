@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Japandi — The Art of Quiet Living</title>
+  <meta name="description" content="Japandi interior design — a serene fusion of Japanese wabi-sabi philosophy and Scandinavian hygge warmth. Discover the art of quiet living." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;1,9..40,300&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── RESET & BASE ─────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    :root {
+      --cream:    #f5f0e8;
+      --warm-off: #ede7d9;
+      --stone:    #c8bfb0;
+      --clay:     #a09080;
+      --bark:     #6b5c4e;
+      --charcoal: #2c2825;
+      --ink:      #1a1714;
+      --moss:     #687c65;
+      --sage:     #9aab8e;
+      --gold:     #c8a96e;
+
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body:    'DM Sans', sans-serif;
+
+      --gap-xs:   0.5rem;
+      --gap-sm:   1rem;
+      --gap-md:   2rem;
+      --gap-lg:   4rem;
+      --gap-xl:   7rem;
+      --gap-2xl:  11rem;
+
+      --radius-sm: 3px;
+      --radius-md: 8px;
+
+      --transition: 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    body {
+      background-color: var(--cream);
+      color: var(--charcoal);
+      font-family: var(--font-body);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    img { display: block; max-width: 100%; height: auto; }
+    a   { color: inherit; text-decoration: none; }
+
+    /* ─── NOISE TEXTURE OVERLAY ─────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.6;
+    }
+
+    /* ─── NAV ───────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.4rem 3rem;
+      background: transparent;
+      transition: background var(--transition), backdrop-filter var(--transition);
+    }
+
+    nav.scrolled {
+      background: rgba(245, 240, 232, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(200, 191, 176, 0.3);
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      color: var(--ink);
+    }
+
+    .nav-logo span {
+      color: var(--moss);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--bark);
+      transition: color var(--transition);
+    }
+
+    .nav-links a:hover { color: var(--moss); }
+
+    .nav-cta {
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cream);
+      background: var(--charcoal);
+      padding: 0.65rem 1.5rem;
+      border-radius: var(--radius-sm);
+      transition: background var(--transition);
+    }
+
+    .nav-cta:hover { background: var(--moss); }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 26px;
+      height: 1.5px;
+      background: var(--charcoal);
+      transition: var(--transition);
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--cream);
+      z-index: 99;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 300;
+      letter-spacing: 0.05em;
+      color: var(--charcoal);
+      transition: color var(--transition);
+    }
+    .mobile-menu a:hover { color: var(--moss); }
+
+    /* ─── HERO ──────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 10rem 5rem 6rem 5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--moss);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 1px;
+      background: var(--moss);
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(3.2rem, 5vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin-bottom: 1.8rem;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--moss);
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--clay);
+      max-width: 400px;
+      line-height: 1.8;
+      margin-bottom: 2.8rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--charcoal);
+      color: var(--cream);
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 1rem 2rem;
+      border-radius: var(--radius-sm);
+      transition: background var(--transition), transform var(--transition);
+    }
+
+    .btn-primary:hover {
+      background: var(--moss);
+      transform: translateY(-2px);
+    }
+
+    .btn-primary svg {
+      width: 14px;
+      height: 14px;
+      transition: transform var(--transition);
+    }
+
+    .btn-primary:hover svg { transform: translateX(4px); }
+
+    .hero-scroll-hint {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--stone);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .hero-scroll-hint::before {
+      content: '';
+      display: block;
+      width: 1px;
+      height: 24px;
+      background: var(--stone);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(1.3); }
+    }
+
+    /* Decorative kanji */
+    .hero-kanji {
+      position: absolute;
+      right: -30px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-display);
+      font-size: 18rem;
+      color: var(--warm-off);
+      line-height: 1;
+      z-index: 1;
+      pointer-events: none;
+      user-select: none;
+      opacity: 0.6;
+    }
+
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-image-wrap {
+      position: absolute;
+      inset: 0;
+    }
+
+    .hero-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 8s ease;
+    }
+
+    .hero-right:hover .hero-image-wrap img {
+      transform: scale(1.04);
+    }
+
+    .hero-image-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, var(--cream) 0%, transparent 20%);
+    }
+
+    /* Floating stat cards */
+    .hero-stat {
+      position: absolute;
+      background: rgba(245, 240, 232, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(200, 191, 176, 0.5);
+      border-radius: var(--radius-md);
+      padding: 1.2rem 1.6rem;
+      z-index: 3;
+    }
+
+    .hero-stat-number {
+      font-family: var(--font-display);
+      font-size: 2.4rem;
+      font-weight: 300;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    .hero-stat-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--clay);
+      margin-top: 0.3rem;
+    }
+
+    .hero-stat-1 { bottom: 12%; left: 8%; }
+    .hero-stat-2 { top: 22%; right: 8%; }
+
+    /* ─── DIVIDER ────────────────────────────────────── */
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      padding: 3rem 3rem;
+      overflow: hidden;
+    }
+
+    .divider-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--stone), transparent);
+    }
+
+    .divider-motif {
+      width: 32px;
+      height: 32px;
+      opacity: 0.5;
+    }
+
+    /* ─── WHAT IS JAPANDI ─────────────────────────────── */
+    .what-section {
+      padding: var(--gap-xl) 3rem;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--moss);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 1px;
+      background: var(--moss);
+    }
+
+    .what-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 6rem;
+      align-items: center;
+    }
+
+    .what-visual {
+      position: relative;
+    }
+
+    .what-img-main {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+    }
+
+    .what-img-accent {
+      position: absolute;
+      bottom: -3rem;
+      right: -3rem;
+      width: 55%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      border: 6px solid var(--cream);
+      box-shadow: 0 20px 60px rgba(26, 23, 20, 0.12);
+    }
+
+    .what-tag {
+      position: absolute;
+      top: 2rem;
+      left: -2rem;
+      background: var(--charcoal);
+      color: var(--cream);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 0.7rem 1.2rem;
+      border-radius: var(--radius-sm);
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+    }
+
+    h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 3.5vw, 3.8rem);
+      font-weight: 300;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin-bottom: 1.6rem;
+    }
+
+    h2 em { font-style: italic; color: var(--moss); }
+
+    .what-body p {
+      color: var(--clay);
+      font-size: 1rem;
+      margin-bottom: 1.4rem;
+      max-width: 520px;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      margin-top: 2.8rem;
+    }
+
+    .pillar {
+      background: var(--warm-off);
+      border-radius: var(--radius-md);
+      padding: 1.4rem;
+      border-left: 3px solid var(--moss);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .pillar:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(26, 23, 20, 0.08);
+    }
+
+    .pillar-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 0.4rem;
+    }
+
+    .pillar-text {
+      font-size: 0.82rem;
+      color: var(--clay);
+      line-height: 1.6;
+    }
+
+    /* ─── PRINCIPLES BAND ─────────────────────────────── */
+    .principles-band {
+      background: var(--charcoal);
+      padding: 5rem 3rem;
+      overflow: hidden;
+    }
+
+    .principles-inner {
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .principles-band .section-label { color: var(--sage); }
+    .principles-band .section-label::before { background: var(--sage); }
+
+    .principles-band h2 { color: var(--cream); margin-bottom: 3rem; }
+
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(200,191,176,0.15);
+    }
+
+    .principle-item {
+      background: var(--charcoal);
+      padding: 2.5rem;
+      transition: background var(--transition);
+    }
+
+    .principle-item:hover { background: #3a3330; }
+
+    .principle-num {
+      font-family: var(--font-display);
+      font-size: 3.5rem;
+      font-weight: 300;
+      color: var(--moss);
+      line-height: 1;
+      margin-bottom: 1rem;
+      opacity: 0.7;
+    }
+
+    .principle-title {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      color: var(--cream);
+      font-weight: 400;
+      margin-bottom: 0.8rem;
+    }
+
+    .principle-desc {
+      font-size: 0.85rem;
+      color: var(--stone);
+      line-height: 1.7;
+    }
+
+    /* ─── GALLERY ─────────────────────────────────────── */
+    .gallery-section {
+      padding: var(--gap-xl) 3rem;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .gallery-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 3rem;
+    }
+
+    .gallery-header-text {}
+
+    .gallery-view-all {
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--bark);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--stone);
+      padding-bottom: 2px;
+      transition: color var(--transition);
+    }
+
+    .gallery-view-all:hover { color: var(--moss); }
+
+    /* Masonry-style gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: repeat(3, 220px);
+      gap: 12px;
+    }
+
+    .gallery-item {
+      overflow: hidden;
+      border-radius: var(--radius-md);
+      position: relative;
+      cursor: pointer;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .gallery-item:hover img { transform: scale(1.06); }
+
+    .gallery-item-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(26,23,20,0.65) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity var(--transition);
+      display: flex;
+      align-items: flex-end;
+      padding: 1.4rem;
+    }
+
+    .gallery-item:hover .gallery-item-overlay { opacity: 1; }
+
+    .gallery-item-label {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      color: var(--cream);
+      font-weight: 300;
+    }
+
+    /* Grid placements */
+    .g1 { grid-column: 1 / 6;  grid-row: 1 / 3; }
+    .g2 { grid-column: 6 / 10; grid-row: 1 / 2; }
+    .g3 { grid-column: 10 / 13;grid-row: 1 / 2; }
+    .g4 { grid-column: 6 / 9;  grid-row: 2 / 4; }
+    .g5 { grid-column: 9 / 13; grid-row: 2 / 4; }
+    .g6 { grid-column: 1 / 6;  grid-row: 3 / 4; }
+
+    /* Color placeholders for when images are loading */
+    .g1 { background: #d4cfc8; }
+    .g2 { background: #c8c3ba; }
+    .g3 { background: #bfb9ae; }
+    .g4 { background: #b8b2a7; }
+    .g5 { background: #cdc8c0; }
+    .g6 { background: #c2bdb3; }
+
+    /* ─── QUOTE BREAK ─────────────────────────────────── */
+    .quote-section {
+      padding: var(--gap-lg) 3rem;
+      background: var(--warm-off);
+    }
+
+    .quote-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .quote-mark {
+      font-family: var(--font-display);
+      font-size: 6rem;
+      line-height: 0.5;
+      color: var(--sage);
+      opacity: 0.5;
+    }
+
+    blockquote {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.5vw, 2.4rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--ink);
+      line-height: 1.5;
+      margin: 1rem 0;
+    }
+
+    cite {
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--clay);
+      font-style: normal;
+    }
+
+    /* ─── CONTACT ─────────────────────────────────────── */
+    .contact-section {
+      padding: var(--gap-xl) 3rem;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 7rem;
+      align-items: start;
+    }
+
+    .contact-info h2 { margin-bottom: 1.2rem; }
+
+    .contact-info p {
+      color: var(--clay);
+      font-size: 1rem;
+      max-width: 360px;
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+    }
+
+    .contact-detail {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .contact-detail-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.88rem;
+      color: var(--bark);
+    }
+
+    .contact-detail-item svg {
+      width: 18px;
+      height: 18px;
+      color: var(--moss);
+      flex-shrink: 0;
+    }
+
+    /* Form */
+    .contact-form {
+      background: var(--warm-off);
+      border-radius: 12px;
+      padding: 3rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .form-group.full { grid-column: 1 / -1; }
+
+    label {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--bark);
+    }
+
+    input, textarea, select {
+      width: 100%;
+      background: var(--cream);
+      border: 1px solid var(--stone);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--charcoal);
+      font-weight: 300;
+      transition: border-color var(--transition), box-shadow var(--transition);
+      appearance: none;
+      outline: none;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--moss);
+      box-shadow: 0 0 0 3px rgba(104, 124, 101, 0.12);
+    }
+
+    textarea { resize: vertical; min-height: 120px; }
+
+    .form-submit {
+      width: 100%;
+      background: var(--charcoal);
+      color: var(--cream);
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 1rem 2rem;
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+
+    .form-submit:hover {
+      background: var(--moss);
+      transform: translateY(-2px);
+    }
+
+    .form-note {
+      font-size: 0.75rem;
+      color: var(--stone);
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    /* Form success */
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .form-success.show { display: block; }
+
+    .form-success-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .form-success h3 {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+
+    .form-success p { color: var(--clay); font-size: 0.9rem; }
+
+    /* ─── FOOTER ──────────────────────────────────────── */
+    footer {
+      background: var(--ink);
+      color: var(--stone);
+      padding: 5rem 3rem 3rem;
+    }
+
+    .footer-inner {
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 4rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(200, 191, 176, 0.12);
+      margin-bottom: 2.5rem;
+    }
+
+    .footer-brand-logo {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      color: var(--cream);
+      font-weight: 300;
+      margin-bottom: 1rem;
+    }
+
+    .footer-brand-logo span { color: var(--sage); }
+
+    .footer-brand-desc {
+      font-size: 0.85rem;
+      line-height: 1.7;
+      max-width: 260px;
+      margin-bottom: 1.8rem;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 0.8rem;
+    }
+
+    .social-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(200, 191, 176, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--stone);
+      font-size: 0.8rem;
+      transition: border-color var(--transition), color var(--transition);
+    }
+
+    .social-btn:hover { border-color: var(--sage); color: var(--sage); }
+
+    .footer-col-title {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--cream);
+      margin-bottom: 1.4rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .footer-links a {
+      font-size: 0.85rem;
+      color: var(--stone);
+      transition: color var(--transition);
+    }
+
+    .footer-links a:hover { color: var(--sage); }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--clay);
+    }
+
+    .footer-bottom-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .footer-bottom-links a {
+      color: var(--clay);
+      transition: color var(--transition);
+    }
+
+    .footer-bottom-links a:hover { color: var(--stone); }
+
+    /* ─── ANIMATIONS / REVEAL ─────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* ─── RESPONSIVE ──────────────────────────────────── */
+
+    /* Tablet */
+    @media (max-width: 1100px) {
+      nav { padding: 1.2rem 2rem; }
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+
+      .hero { grid-template-columns: 1fr; }
+      .hero-left { padding: 8rem 2.5rem 4rem; }
+      .hero-right {
+        height: 50vh;
+        position: relative;
+      }
+      .hero-image-overlay {
+        background: linear-gradient(to bottom, var(--cream) 0%, transparent 30%);
+      }
+      .hero-kanji { display: none; }
+      .hero-stat { display: none; }
+
+      .what-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .what-img-accent { display: none; }
+      .what-tag { display: none; }
+
+      .principles-grid { grid-template-columns: 1fr; }
+
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+      }
+      .g1,.g2,.g3,.g4,.g5,.g6 {
+        grid-column: auto;
+        grid-row: auto;
+        aspect-ratio: 4/3;
+      }
+
+      .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .contact-info p { max-width: 100%; }
+
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+    }
+
+    /* Mobile */
+    @media (max-width: 680px) {
+      :root { --gap-xl: 4rem; }
+
+      nav { padding: 1rem 1.2rem; }
+      .nav-logo { font-size: 1.2rem; }
+
+      .hero-left { padding: 7rem 1.5rem 3rem; }
+      h1 { font-size: 2.6rem; }
+
+      .pillars { grid-template-columns: 1fr; }
+
+      .gallery-grid { grid-template-columns: 1fr; gap: 8px; }
+      .g1,.g2,.g3,.g4,.g5,.g6 { aspect-ratio: 16/10; }
+
+      .gallery-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+
+      .form-row { grid-template-columns: 1fr; }
+
+      .contact-section, .gallery-section, .what-section { padding: var(--gap-xl) 1.5rem; }
+
+      .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+      footer { padding: 3.5rem 1.5rem 2rem; }
+      .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+
+      .contact-form { padding: 2rem 1.5rem; }
+
+      .principles-band { padding: 3.5rem 1.5rem; }
+
+      .quote-section { padding: 3rem 1.5rem; }
+      blockquote { font-size: 1.4rem; }
+
+      .divider { padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ──────────────── NAV ──────────────── -->
+  <nav id="navbar">
+    <a href="#" class="nav-logo">日本北欧 <span>Japandi</span></a>
+    <ul class="nav-links">
+      <li><a href="#what">Philosophy</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Book Consultation</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#what"    onclick="closeMobile()">Philosophy</a>
+    <a href="#gallery" onclick="closeMobile()">Gallery</a>
+    <a href="#contact" onclick="closeMobile()">Contact</a>
+    <a href="#contact" onclick="closeMobile()" style="color:var(--moss)">Book Consultation</a>
+  </div>
+
+  <!-- ──────────────── HERO ──────────────── -->
+  <section class="hero" id="home">
+
+    <div class="hero-left">
+      <p class="hero-eyebrow">Japanese × Scandinavian Design</p>
+      <h1>The Art of<br><em>Quiet</em><br>Living</h1>
+      <p class="hero-sub">
+        Japandi is the serene marriage of Japanese wabi-sabi and Scandinavian hygge — a philosophy of beauty found in simplicity, imperfection, and purposeful calm.
+      </p>
+      <div class="hero-actions">
+        <a href="#what" class="btn-primary">
+          Explore the Style
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+        <span class="hero-scroll-hint">Scroll</span>
+      </div>
+    </div>
+
+    <div class="hero-kanji" aria-hidden="true">和</div>
+
+    <div class="hero-right">
+      <div class="hero-image-wrap">
+        <!-- Hero image: serene Japandi living room -->
+        <img
+          src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=1200&q=80&auto=format&fit=crop"
+          alt="Serene Japandi living space with natural materials and neutral tones"
+          loading="eager"
+          decoding="async"
+        />
+      </div>
+      <div class="hero-image-overlay"></div>
+
+      <div class="hero-stat hero-stat-1">
+        <div class="hero-stat-number">2019</div>
+        <div class="hero-stat-label">Term coined</div>
+      </div>
+
+      <div class="hero-stat hero-stat-2">
+        <div class="hero-stat-number">∞</div>
+        <div class="hero-stat-label">Timeless appeal</div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ──────────────── DIVIDER ──────────────── -->
+  <div class="divider">
+    <div class="divider-line"></div>
+    <svg class="divider-motif" viewBox="0 0 32 32" fill="none">
+      <circle cx="16" cy="16" r="15" stroke="var(--stone)" stroke-width="1"/>
+      <circle cx="16" cy="16" r="6"  stroke="var(--stone)" stroke-width="1"/>
+      <line x1="16" y1="1"  x2="16" y2="10" stroke="var(--stone)" stroke-width="1"/>
+      <line x1="16" y1="22" x2="16" y2="31" stroke="var(--stone)" stroke-width="1"/>
+      <line x1="1"  y1="16" x2="10" y2="16" stroke="var(--stone)" stroke-width="1"/>
+      <line x1="22" y1="16" x2="31" y2="16" stroke="var(--stone)" stroke-width="1"/>
+    </svg>
+    <div class="divider-line"></div>
+  </div>
+
+  <!-- ──────────────── WHAT IS ──────────────── -->
+  <section class="what-section" id="what">
+    <div class="what-grid">
+
+      <div class="what-visual reveal">
+        <img
+          class="what-img-main"
+          src="https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?w=800&q=80&auto=format&fit=crop"
+          alt="Japandi styled bedroom with wooden furniture and linen textiles"
+          loading="lazy"
+          decoding="async"
+        />
+        <img
+          class="what-img-accent"
+          src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80&auto=format&fit=crop"
+          alt="Natural wooden accent piece in Japandi interior"
+          loading="lazy"
+          decoding="async"
+        />
+        <span class="what-tag">Wabi · Sabi · Hygge</span>
+      </div>
+
+      <div class="what-body">
+        <p class="section-label">What is Japandi</p>
+        <h2>Where East<br>Meets <em>Nordic</em><br>Calm</h2>
+
+        <p>
+          Japandi blends the Japanese philosophy of <strong>wabi-sabi</strong> — finding beauty in imperfection and transience — with Scandinavian <strong>hygge</strong>, the pursuit of coziness, warmth, and contentment. The result is a design aesthetic that is simultaneously minimal and deeply liveable.
+        </p>
+        <p>
+          Unlike cold minimalism, Japandi spaces feel warm and grounded. Natural materials like oak, bamboo, linen, and stone anchor every room. Earthy palettes of warm whites, sage, clay, and charcoal create a restful visual landscape, while handcrafted objects carry quiet beauty and intentional imperfection.
+        </p>
+        <p>
+          It is not a trend — it is a timeless approach to living with less, but better.
+        </p>
+
+        <div class="pillars">
+          <div class="pillar reveal reveal-delay-1">
+            <div class="pillar-title">Natural Materials</div>
+            <div class="pillar-text">Oak, bamboo, linen, rattan, stone — raw and honest.</div>
+          </div>
+          <div class="pillar reveal reveal-delay-2">
+            <div class="pillar-title">Neutral Palette</div>
+            <div class="pillar-text">Warm whites, sage, ochre, charcoal, clay, and taupe.</div>
+          </div>
+          <div class="pillar reveal reveal-delay-3">
+            <div class="pillar-title">Purposeful Objects</div>
+            <div class="pillar-text">Every piece earns its place. Nothing decorative without function.</div>
+          </div>
+          <div class="pillar reveal reveal-delay-1">
+            <div class="pillar-title">Low Furniture</div>
+            <div class="pillar-text">Floor-level seating and beds honour Japanese spatial traditions.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ──────────────── PRINCIPLES ──────────────── -->
+  <section class="principles-band">
+    <div class="principles-inner">
+      <p class="section-label">Core Principles</p>
+      <h2>The <em>Philosophy</em><br>Behind the Aesthetic</h2>
+
+      <div class="principles-grid">
+        <div class="principle-item reveal">
+          <div class="principle-num">01</div>
+          <div class="principle-title">Wabi-Sabi</div>
+          <p class="principle-desc">Embrace imperfection and transience. A handthrown ceramic with an uneven rim. A linen that wrinkles. Beauty lives in the incomplete and the aged.</p>
+        </div>
+        <div class="principle-item reveal reveal-delay-1">
+          <div class="principle-num">02</div>
+          <div class="principle-title">Hygge</div>
+          <p class="principle-desc">The Danish art of cosiness. Soft textures, candlelight, and spaces that invite you to slow down and stay a little longer.</p>
+        </div>
+        <div class="principle-item reveal reveal-delay-2">
+          <div class="principle-num">03</div>
+          <div class="principle-title">Ma (間)</div>
+          <p class="principle-desc">The Japanese concept of negative space — the meaningful pause. What is absent is as important as what is present. Let rooms breathe.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ──────────────── GALLERY ──────────────── -->
+  <section class="gallery-section" id="gallery">
+    <div class="gallery-header">
+      <div class="gallery-header-text">
+        <p class="section-label">Gallery</p>
+        <h2>Spaces That<br><em>Breathe</em></h2>
+      </div>
+      <a href="#contact" class="gallery-view-all">
+        Design with us
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+
+    <div class="gallery-grid">
+      <div class="gallery-item g1 reveal">
+        <img
+          src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=800&q=80&auto=format&fit=crop"
+          alt="Japandi living room with natural light and low sofa"
+          loading="lazy" decoding="async"
+        />
+        <div class="gallery-item-overlay">
+          <span class="gallery-item-label">Living Room</span>
+        </div>
+      </div>
+
+      <div class="gallery-item g2 reveal reveal-delay-1">
+        <img
+          src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&q=80&auto=format&fit=crop"
+          alt="Minimalist Japandi bedroom with wooden bedframe"
+          loading="lazy" decoding="async"
+        />
+        <div class="gallery-item-overlay">
+          <span class="gallery-item-label">Bedroom</span>
+        </div>
+      </div>
+
+      <div class="gallery-item g3 reveal reveal-delay-2">
+        <img
+          src="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=800&q=80&auto=format&fit=crop"
+          alt="Minimalist white kitchen with wooden accents"
+          loading="lazy" decoding="async"
+        />
+        <div class="gallery-item-overlay">
+          <span class="gallery-item-label">Kitchen</span>
+        </div>
+      </div>
+
+      <div class="gallery-item g4 reveal reveal-delay-1">
+        <img
+          src="https://images.unsplash.com/photo-1567767292278-a4f21aa2d36e?w=800&q=80&auto=format&fit=crop"
+          alt="Japandi bathroom with stone sink and wooden shelf"
+          loading="lazy" decoding="async"
+        />
+        <div class="gallery-item-overlay">
+          <span class="gallery-item-label">Bathroom</span>
+        </div>
+      </div>
+
+      <div class="gallery-item g5 reveal reveal-delay-2">
+        <img
+          src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&q=80&auto=format&fit=crop"
+          alt="Neutral toned sofa with cushions in Japandi style"
+          loading="lazy" decoding="async"
+        />
+        <div class="gallery-item-overlay">
+          <span class="gallery-item-label">Lounge</span>
+        </div>
+      </div>
+
+      <div class="gallery-item g6 reveal reveal-delay-3">
+        <img
+          src="https://images.unsplash.com/photo-1600210492493-0946911123ea?w=800&q=80&auto=format&fit=crop"
+          alt="Study nook with wooden desk and washi paper lamp"
+          loading="lazy" decoding="async"
+        />
+        <div class="gallery-item-overlay">
+          <span class="gallery-item-label">Study</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ──────────────── QUOTE ──────────────── -->
+  <section class="quote-section">
+    <div class="quote-inner reveal">
+      <div class="quote-mark" aria-hidden="true">"</div>
+      <blockquote>
+        Have nothing in your home that you do not know to be useful or believe to be beautiful.
+      </blockquote>
+      <cite>— William Morris</cite>
+    </div>
+  </section>
+
+  <!-- ──────────────── CONTACT ──────────────── -->
+  <section class="contact-section" id="contact">
+    <div class="contact-grid">
+
+      <div class="contact-info reveal">
+        <p class="section-label">Contact</p>
+        <h2>Begin Your<br><em>Transformation</em></h2>
+        <p>
+          Whether you're redesigning a single room or an entire home, we'd love to hear from you. Our consultations are relaxed, unhurried conversations about the way you want to live.
+        </p>
+        <div class="contact-detail">
+          <div class="contact-detail-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+            hello@japandidesign.co
+          </div>
+          <div class="contact-detail-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+            </svg>
+            +1 (415) 000 — 0000
+          </div>
+          <div class="contact-detail-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+              <path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+            San Francisco, CA — Remote worldwide
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form-wrap reveal reveal-delay-1">
+        <form class="contact-form" id="contactForm" onsubmit="handleSubmit(event)" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fname">First Name</label>
+              <input type="text" id="fname" name="fname" placeholder="Hana" required />
+            </div>
+            <div class="form-group">
+              <label for="lname">Last Name</label>
+              <input type="text" id="lname" name="lname" placeholder="Yamamoto" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="hana@example.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="project">Project Type</label>
+            <select id="project" name="project" required>
+              <option value="" disabled selected>Select a service…</option>
+              <option value="full">Full Home Design</option>
+              <option value="room">Single Room Makeover</option>
+              <option value="consult">Design Consultation</option>
+              <option value="virtual">Virtual Styling Session</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Tell Us About Your Space</label>
+            <textarea id="message" name="message" placeholder="Describe your current space, what you love about it, and the atmosphere you're hoping to create…" required></textarea>
+          </div>
+
+          <button type="submit" class="form-submit">
+            Send Enquiry
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+            </svg>
+          </button>
+          <p class="form-note">We respond within one business day. No spam, ever.</p>
+        </form>
+
+        <div class="form-success" id="formSuccess">
+          <div class="form-success-icon">🌿</div>
+          <h3>Thank you.</h3>
+          <p>Your message has been received. We'll be in touch within one business day.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ──────────────── FOOTER ──────────────── -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+
+        <div class="footer-brand">
+          <div class="footer-brand-logo">日本北欧 <span>Japandi</span></div>
+          <p class="footer-brand-desc">
+            Thoughtful interior design rooted in the quiet beauty of Japanese minimalism and Scandinavian warmth. We help you create spaces that feel as good as they look.
+          </p>
+          <div class="footer-socials">
+            <a href="#" class="social-btn" aria-label="Instagram">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/>
+              </svg>
+            </a>
+            <a href="#" class="social-btn" aria-label="Pinterest">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 2C6.477 2 2 6.477 2 12c0 4.236 2.636 7.855 6.356 9.312-.088-.791-.167-2.005.035-2.868.181-.78 1.172-4.97 1.172-4.97s-.299-.598-.299-1.482c0-1.388.806-2.428 1.808-2.428.852 0 1.265.64 1.265 1.408 0 .858-.546 2.14-.828 3.33-.236.995.499 1.806 1.476 1.806 1.772 0 3.135-1.867 3.135-4.561 0-2.384-1.715-4.052-4.163-4.052-2.836 0-4.5 2.127-4.5 4.326 0 .856.33 1.775.741 2.278a.3.3 0 01.069.284c-.076.315-.244.995-.277 1.134-.045.183-.149.222-.342.134-1.249-.581-2.03-2.407-2.03-3.874 0-3.154 2.292-6.052 6.608-6.052 3.469 0 6.165 2.473 6.165 5.776 0 3.447-2.173 6.22-5.19 6.22-1.013 0-1.966-.527-2.292-1.148l-.623 2.378c-.226.869-.835 1.958-1.244 2.621.937.29 1.931.445 2.962.445 5.523 0 10-4.477 10-10S17.523 2 12 2z"/>
+              </svg>
+            </a>
+            <a href="#" class="social-btn" aria-label="Houzz">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+                <polyline points="9,22 9,12 15,12 15,22"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Services</h4>
+          <ul class="footer-links">
+            <li><a href="#contact">Full Home Design</a></li>
+            <li><a href="#contact">Room Makeover</a></li>
+            <li><a href="#contact">Virtual Styling</a></li>
+            <li><a href="#contact">Furniture Curation</a></li>
+            <li><a href="#contact">Mood Boarding</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Explore</h4>
+          <ul class="footer-links">
+            <li><a href="#what">Philosophy</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#">Journal</a></li>
+            <li><a href="#">Materials Guide</a></li>
+            <li><a href="#">Colour Palette</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Studio</h4>
+          <ul class="footer-links">
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Our Process</a></li>
+            <li><a href="#">Press</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2025 Japandi Design Studio. Crafted with intention.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Accessibility</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ──────────────── JS ──────────────── -->
+  <script>
+    // Nav scroll state
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    // Hamburger menu
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    hamburger.addEventListener('click', () => {
+      const open = hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    });
+
+    function closeMobile() {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    // Scroll reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach(el => observer.observe(el));
+
+    // Contact form
+    function handleSubmit(e) {
+      e.preventDefault();
+      const form = document.getElementById('contactForm');
+      const success = document.getElementById('formSuccess');
+
+      // Simple validation
+      const inputs = form.querySelectorAll('[required]');
+      let valid = true;
+      inputs.forEach(input => {
+        if (!input.value.trim()) { valid = false; input.style.borderColor = '#c87050'; }
+        else input.style.borderColor = '';
+      });
+
+      if (!valid) return;
+
+      form.style.display = 'none';
+      success.classList.add('show');
+    }
+  </script>
+
+</body>
+</html>
